@@ -1,80 +1,49 @@
-# Fyre-App-Backend
+# Fyre App Backend
 
-Backend for the Fyre Talent HUB app
+This is the backend API for Fyre, a sports talent management platform I built. It handles user accounts, career tracking, sport types/positions, and all the data the frontend needs.
 
-## Prerequisites
+## Tech Stack
 
-Before you begin, ensure you have met the following requirements:
+- Python / Django REST Framework
+- PostgreSQL
+- Docker + Docker Compose
 
-- **Python**: Download and install Python from [python.org](https://www.python.org/downloads/).
-- **Pip**: Pip is included with Python. You can verify the installation by running `pip --version` in your terminal.
-- **Docker**: Download and install Docker from [docker.com](https://www.docker.com/products/docker-desktop).
-- **PostgreSQL**: Download and install PostgreSQL from [postgresql.org](https://www.postgresql.org/download/).
+## Running Locally
 
-## Setting Up the Project Locally
+```sh
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
 
-1. **Clone the repository**:
+Set up a `.env` file with your Postgres credentials:
 
-   ```sh
-   git clone https://github.com/yourusername/Fyre-App-Backend.git
-   cd Fyre-App-Backend
-   ```
+```
+POSTGRES_DB=FyreDB
+POSTGRES_USER=Postgres
+POSTGRES_PASSWORD=Postgres
+```
 
-2. **Create and activate a virtual environment**:
+Then run migrations and start the server:
 
-   ```sh
-   python -m venv venv
-   source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-   ```
+```sh
+python manage.py migrate
+python manage.py runserver
+```
 
-3. **Install the dependencies**:
+API will be at `http://localhost:8000`.
 
-   ```sh
-   pip install -r requirements.txt
-   ```
+## Running with Docker
 
-4. **Set up the environment variables**:
+```sh
+docker-compose build
+docker-compose up
+```
 
-   Create a `.env` file in the root of the project and add the following:
+That's it. Docker handles the database and everything else.
 
-   ```properties
-   POSTGRES_DB=FyreDB
-   POSTGRES_USER=Postgres
-   POSTGRES_PASSWORD=Postgres
-   ```
+## Notes
 
-5. **Run the migrations**:
-
-   ```sh
-   python manage.py migrate
-   ```
-
-6. **Create a superuser**:
-
-   ```sh
-   python manage.py createsuperuser
-   ```
-
-7. **Run the development server**:
-
-   ```sh
-   python manage.py runserver
-   ```
-
-The application will be available at `http://localhost:8000`.
-
-## Running the Project with Docker
-
-1. **Build the Docker containers**:
-
-   ```sh
-   docker-compose build
-   ```
-
-2. **Run the Docker containers**:
-
-   ```sh
-   docker-compose up
-   ```
-
-   The application will be available at `http://localhost:8000`.
+- Custom user model with career/sport profile fields
+- Admin panel works at `/admin/`
+- You'll need to `createsuperuser` if you want admin access
